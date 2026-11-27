@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="SmartDrive Guardian driver monitoring and emergency alert companion.">
+  <title>SmartDrive Guardian</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="SmartDrive Guardian home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>SMARTDRIVE</strong><small>GUARDIAN</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="connection-pill" id="connectionPill"><i></i><span>Demo mode</span></span>
+        <button class="icon-button" id="headerAlertButton" aria-label="Open alerts" title="Alerts">♢<span class="notification-dot" id="alertDot"></span></button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="page active" id="page-home" aria-labelledby="homeTitle">
+        <div class="page-heading">
+          <div><p class="eyebrow">DRIVER MONITORING SYSTEM</p><h1 id="homeTitle">SmartDrive<span class="accent">.</span></h1><p class="muted">IoT safety pipeline overview.</p></div>
+          <div class="avatar">SG</div>
+        </div>
+
+        <!-- SAFE DRIVE MODE BANNER -->
+        <aside class="safe-drive-banner hidden" id="safeDriveBanner" role="alert">
+          <div class="safe-banner-header">
+            <span class="safe-badge-pulse"><i class="pulse-dot"></i> SAFE DRIVE MODE ACTIVE</span>
+            <button class="button button-ghost button-small" id="deactivateSafeModeBtn">Deactivate</button>
+          </div>
+          <p class="safe-banner-desc">⚠️ Drowsiness threshold exceeded! Safe Drive Mode engaged: speed reduced, emergency protocol active.</p>
+          <div class="safe-banner-actions">
+            <button class="button button-primary button-small" id="bannerEmergencyContactsBtn">🚨 Contact Emergency List</button>
+            <button class="button button-outline button-small" id="bannerViewAlertBtn">View Alert Details</button>
+          </div>
+        </aside>
+
+        <!-- IOT PIPELINE TELEMETRY -->
+        <div class="pipeline-card">
+          <div class="pipeline-header">
+            <p class="eyebrow">END-TO-END IOT PIPELINE</p>
+            <span class="micro-label" id="pipelineLiveTag">READY</span>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pipe-step" id="stepCar">
+              <span class="pipe-icon">🚗</span>
+              <div class="pipe-meta">
+                <strong>Miniature Car</strong>
+                <small id="pipeCarStatus">Stationary</small>
+              </div>
+            </div>
+            <div class="pipe-arrow">➔</div>
+            <div class="pipe-step" id="stepModel">
+              <span class="pipe-icon">🧠</span>
+              <div class="pipe-meta">
+                <strong>PC AI Model</strong>
+                <small id="pipeModelStatus">Standby</small>
+              </div>
+            </div>
+            <div class="pipe-arrow">➔</div>
+            <div class="pipe-step" id="stepSafeMode">
+              <span class="pipe-icon">🛡️</span>
+              <div class="pipe-meta">
+                <strong>Safe Mode</strong>
+                <small id="pipeSafeStatus">Standby</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULATION CONTROLS -->
+        <div class="demo-test-card" id="demoTestCard">
+          <div class="demo-test-header">
+            <span class="demo-tag">SIMULATION TESTING</span>
+            <small class="muted">Test end-to-end IoT trigger flow</small>
+          </div>
+          <div class="demo-actions">
+            <button class="button button-outline button-small" id="simCarMoveBtn">1. 🚗 Car Moves</button>
+            <button class="button button-primary button-small red-button" id="simDrowsyBtn">2. 😴 Drowsiness Detected</button>
+            <button class="button button-ghost button-small" id="simResetBtn">Reset</button>
+          </div>
+        </div>
+
+        <article class="hero-card">
+          <div class="hero-topline"><span class="live-label"><i></i> SYSTEM STATUS</span><span class="micro-label" id="monitoringLabel">SIMULATED DATA</span></div>
+          <div class="hero-status-row"><div><p class="muted compact">DRIVER CONDITION</p><h2 id="driverStatus">All clear</h2><p class="status-description" id="driverDescription">No signs of drowsiness detected.</p></div><div class="status-emblem" id="statusEmblem"><span>✓</span></div></div>
+          <div class="hero-divider"></div>
+          <div class="metric-grid">
+            <div class="metric"><span class="metric-label">DROWSINESS LEVEL</span><strong id="drowsinessValue">12<span>%</span></strong><div class="meter"><i id="drowsinessMeter" style="width:12%"></i></div></div>
+            <div class="metric"><span class="metric-label">EYE STATUS</span><strong class="metric-word" id="eyeStatus">OPEN</strong><small class="metric-note">Live camera analysis</small></div>
+          </div>
+          <div class="hero-footer"><span><i class="tiny-dot"></i> AI monitoring <b id="aiStatus">Ready</b></span><span>Updated <b id="lastUpdated">just now</b></span><button class="text-button" id="monitoringButton">Start</button></div>
+        </article>
+
+        <div class="section-heading"><div><p class="eyebrow">DEVICE</p><h3>Connection</h3></div><span class="text-link" id="deviceHint">Raspberry Pi 5</span></div>
+        <article class="device-card">
+          <div class="device-icon">⌁</div><div class="device-info"><strong id="deviceName">No device connected</strong><span id="deviceDescription">Connect to your SmartDrive unit via Bluetooth.</span></div>
+          <button class="button button-outline button-small" id="connectButton">Connect</button>
+        </article>
+
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h3>Safety tools</h3></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-page="contacts"><span class="quick-icon">♧</span><strong>Emergency contacts</strong><small>Manage trusted people</small><b>↗</b></button>
+          <button class="quick-card" data-page="history"><span class="quick-icon">◷</span><strong>Trip history</strong><small>Review detected events</small><b>↗</b></button>
+        </div>
+        <p class="disclaimer">Prototype interface · Not a certified vehicle safety system.</p>
+      </section>
+
+      <section class="page" id="page-alerts" aria-labelledby="alertsTitle">
+        <div class="page-heading"><div><p class="eyebrow">SAFETY CENTER</p><h1 id="alertsTitle">Alerts<span class="accent">.</span></h1><p class="muted">Review events received from your device.</p></div><span class="count-badge" id="alertCount">0</span></div>
+        <div class="filter-row" id="alertFilters"><button class="filter-chip selected" data-filter="all">All events</button><button class="filter-chip" data-filter="critical">Critical</button><button class="filter-chip" data-filter="warning">Warning</button><button class="filter-chip" data-filter="info">Info</button></div>
+        <div id="alertsList" class="stack-list"></div>
+        <div class="empty-state hidden" id="alertsEmpty"><span class="empty-icon">✓</span><h3>You're all caught up</h3><p>No alerts match this filter.</p></div>
+      </section>
+
+      <section class="page" id="page-contacts" aria-labelledby="contactsTitle">
+        <div class="page-heading"><div><p class="eyebrow">EMERGENCY PLAN</p><h1>Trusted people<span class="accent">.</span></h1><p class="muted" id="contactsSubtitle">People to reach if you need help.</p></div><button class="round-add" id="addContactButton" aria-label="Add contact">+</button></div>
+        <div class="notice-card"><span class="notice-icon">!</span><p>Keep your emergency contacts up to date. Tap call or SMS to dispatch directly to trusted contacts.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR NETWORK</p><h3>Emergency contacts</h3></div><span class="muted small" id="contactCount">0 contacts</span></div>
+        <div id="contactsList" class="stack-list"></div>
+        <div class="empty-state hidden" id="contactsEmpty"><span class="empty-icon">♧</span><h3>No contacts yet</h3><p>Add someone you trust to your emergency list.</p><button class="button button-primary" id="emptyAddContact">Add first contact</button></div>
+      </section>
+
+      <section class="page" id="page-history" aria-labelledby="historyTitle">
+        <div class="page-heading"><div><p class="eyebrow">ACTIVITY LOG</p><h1>History<span class="accent">.</span></h1><p class="muted">A record of your monitoring sessions.</p></div><button class="icon-button" id="exportHistoryButton" title="Export history" aria-label="Export history">⇩</button></div>
+        <div class="stats-grid"><article class="stat-card"><span class="metric-label">TOTAL EVENTS</span><strong id="totalEvents">0</strong><small>Recorded locally</small></article><article class="stat-card"><span class="metric-label">CRITICAL</span><strong class="red-text" id="criticalEvents">0</strong><small>High severity</small></article></div>
+        <article class="chart-card"><div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h3>Events by severity</h3></div><span class="chart-period">ALL TIME</span></div><div class="bar-chart" id="historyChart"><div class="chart-empty">Events will appear here as your device reports them.</div></div><div class="chart-legend"><span><i class="legend-dot warning-bg"></i> Warning</span><span><i class="legend-dot critical-bg"></i> Critical</span><span><i class="legend-dot info-bg"></i> Info</span></div></article>
+        <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Event timeline</h3></div><button class="text-button" id="clearHistoryButton">Clear</button></div>
+        <div id="historyList" class="stack-list"></div>
+        <div class="empty-state hidden" id="historyEmpty"><span class="empty-icon">◷</span><h3>No activity recorded</h3><p>Events received from the Raspberry Pi will be stored here.</p></div>
+      </section>
+
+      <section class="page" id="page-settings" aria-labelledby="settingsTitle">
+        <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings<span class="accent">.</span></h1><p class="muted">Manage your device and app preferences.</p></div><div class="settings-avatar">⚙</div></div>
+        <div class="settings-group"><p class="eyebrow">DEVICE CONNECTION</p><article class="setting-row"><div class="setting-icon">⌁</div><div class="setting-copy"><strong>Bluetooth device</strong><small id="settingsDeviceStatus">Not connected</small></div><button class="text-button" id="settingsConnectButton">Connect</button></article><article class="setting-row"><div class="setting-icon">◉</div><div class="setting-copy"><strong>Monitoring status</strong><small id="settingsMonitoringStatus">Waiting for device</small></div><span class="status-tag" id="settingsMonitoringTag">OFFLINE</span></article></div>
+        <div class="settings-group"><p class="eyebrow">SAFE DRIVE PROTOCOL</p><article class="setting-row"><div class="setting-icon">🛡️</div><div class="setting-copy"><strong>Safe Drive Mode</strong><small>Auto speed limit & emergency dispatch</small></div><span class="status-tag" id="settingsSafeModeStatus">READY</span></article></div>
+        <div class="settings-group"><p class="eyebrow">APP PREFERENCES</p><article class="setting-row"><div class="setting-icon">▣</div><div class="setting-copy"><strong>Alert sound</strong><small>Play a tone for incoming alerts</small></div><label class="switch"><input type="checkbox" id="soundToggle" checked><span></span></label></article><article class="setting-row"><div class="setting-icon">⌖</div><div class="setting-copy"><strong>Location access</strong><small>Attach GPS link in emergency SMS</small></div><button class="text-button" id="locationButton">Enable</button></article></div>
+        <div class="settings-group"><p class="eyebrow">ABOUT</p><article class="setting-row"><div class="setting-icon">◆</div><div class="setting-copy"><strong>SmartDrive Guardian</strong><small>Prototype version 0.2.0 (IoT Pipeline)</small></div><span class="muted small">v0.2.0</span></article></div>
+        <div class="settings-danger"><strong>Safety notice</strong><p>This application is an academic prototype. It is not a substitute for attentive driving, a certified driver monitoring system or official emergency services.</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-page="alerts"><span>♢</span><small>Alerts</small><i class="nav-dot hidden" id="navAlertDot"></i></button>
+      <button class="nav-item" data-page="contacts"><span>♧</span><small>Contacts</small></button>
+      <button class="nav-item" data-page="history"><span>◷</span><small>History</small></button>
+      <button class="nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="contactDialog" class="modal">
+    <form id="contactForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">EMERGENCY NETWORK</p><h2 id="contactDialogTitle">Add contact</h2></div><button type="button" class="modal-close" id="closeContactDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="contactId">
+      <label>Full name<input id="contactName" type="text" placeholder="e.g. Alex Morgan" required maxlength="60"></label>
+      <label>Phone number<input id="contactPhone" type="tel" placeholder="e.g. +216 XX XXX XXX" required maxlength="24"></label>
+      <label>Priority<select id="contactPriority"><option value="1">1 · First to contact</option><option value="2">2 · Second</option><option value="3">3 · Third</option></select></label>
+      <div class="modal-actions"><button type="button" class="button button-ghost" id="cancelContact">Cancel</button><button type="submit" class="button button-primary">Save contact</button></div>
+    </form>
+  </dialog>
+
+  <!-- ENHANCED ALERT DIALOG WITH SAFE DRIVE MODE & DIRECT EMERGENCY CONTACTS -->
+  <dialog id="alertDialog" class="modal alert-modal">
+    <div class="alert-modal-content">
+      <div class="alert-symbol" id="modalAlertSymbol">!</div>
+      <p class="eyebrow" id="modalAlertEyebrow">DRIVER SAFETY EVENT</p>
+      <h2 id="modalAlertTitle">Critical Drowsiness Detected</h2>
+      <p id="modalAlertMessage" class="muted">Prolonged eye closure detected by PC AI model.</p>
+      
+      <div class="modal-safedrive-flag" id="modalSafeDriveFlag">
+        <span class="flag-icon">🛡️</span>
+        <div class="flag-text">
+          <strong>SAFE DRIVE MODE ENGAGED</strong>
+          <small>Speed limiter & safety telemetry dispatched</small>
+        </div>
+      </div>
+
+      <div class="alert-detail" id="modalAlertTime">Just now</div>
+
+      <!-- DIRECT EMERGENCY DISPATCH SECTION -->
+      <div class="alert-emergency-box">
+        <div class="alert-box-header">
+          <p class="eyebrow">EMERGENCY CONTACTS DISPATCH</p>
+          <span class="muted small">1-Tap Direct Call / SMS</span>
+        </div>
+        <div class="alert-contacts-container" id="modalAlertContacts">
+          <!-- Populated dynamically with direct 1-tap call and sms buttons -->
+        </div>
+      </div>
+
+      <div class="modal-actions vertical">
+        <button class="button button-primary" id="ackAlertButton">I'm OK & Attentive</button>
+        <button class="button button-ghost" id="closeAlertDialog">Dismiss Alert</button>
+      </div>
+      <p class="fine-print">If you may be in immediate danger, stop in a safe place and contact local emergency services.</p>
+    </div>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
