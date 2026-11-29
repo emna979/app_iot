@@ -1,4 +1,4 @@
-const CACHE_NAME = 'smartdrive-guardian-v3';
+const CACHE_NAME = 'smartdrive-guardian-v4';
 const APP_FILES = ['./','./index.html','./manifest.json','./css/style.css','./js/app.js','./assets/icons/icon.svg'];
 
 self.addEventListener('install', event => {
@@ -13,13 +13,14 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
+// Network first: always get the latest version, fall back to cache when offline.
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+    fetch(event.request).then(response => {
       const copy = response.clone();
       caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       return response;
-    }).catch(() => caches.match('./index.html')))
+    }).catch(() => caches.match(event.request).then(c => c || caches.match('./index.html')))
   );
 });
