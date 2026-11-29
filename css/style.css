@@ -37,3 +37,4 @@ dialog label{display:block;margin:10px 0;color:var(--mu)}dialog input,dialog sel
 .modal-safedrive-flag{display:flex;gap:10px;background:#2a1010;border-radius:12px;padding:10px;margin:10px 0}.modal-safedrive-flag div{display:flex;flex-direction:column}
 .alert-contacts-container .item{padding:8px}.alert-contacts-container a{color:#111;background:var(--or);padding:6px 10px;border-radius:10px;text-decoration:none;font-weight:700;margin-left:4px}
 .empty-state{text-align:center;color:var(--mu);padding:24px}.disclaimer,.fine-print{color:var(--mu);font-size:12px}.modal-close{float:right;background:none;border:0;color:var(--tx);font-size:24px}
+.pipe-step.warn{border-color:var(--ye);background:#2a2410}
